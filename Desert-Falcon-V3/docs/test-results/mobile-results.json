@@ -1,0 +1,123 @@
+[
+ {
+  "name": "android-landscape multi-touch move+fire+jump",
+  "ok": true,
+  "info": {
+   "right": true,
+   "fire": true,
+   "jump": true,
+   "vy": -653.333333333333,
+   "shots": 3
+  }
+ },
+ {
+  "name": "android-landscape joystick moves hero",
+  "ok": true,
+  "info": {
+   "x0": 160,
+   "x1": 419
+  }
+ },
+ {
+  "name": "android-landscape slide FIRE->JUMP",
+  "ok": true,
+  "info": {
+   "fire": false,
+   "jump": true
+  }
+ },
+ {
+  "name": "android-landscape touchcancel releases all",
+  "ok": true,
+  "info": []
+ },
+ {
+  "name": "android-landscape no scroll/zoom",
+  "ok": true,
+  "info": {
+   "sx": 0,
+   "sy": 0,
+   "zoom": 1
+  }
+ },
+ {
+  "name": "android-landscape background pauses + clears input",
+  "ok": true,
+  "info": {
+   "state": "paused",
+   "held": false
+  }
+ },
+ {
+  "name": "android-landscape fps",
+  "ok": true,
+  "info": {
+   "fps": 57
+  }
+ },
+ {
+  "name": "iphone-landscape multi-touch move+fire+jump",
+  "ok": true,
+  "info": {
+   "right": true,
+   "fire": true,
+   "jump": true,
+   "vy": -653.333333333333,
+   "shots": 4
+  }
+ },
+ {
+  "name": "iphone-landscape joystick moves hero",
+  "ok": true,
+  "info": {
+   "x0": 160,
+   "x1": 457
+  }
+ },
+ {
+  "name": "iphone-landscape slide FIRE->JUMP",
+  "ok": true,
+  "info": {
+   "fire": false,
+   "jump": true
+  }
+ },
+ {
+  "name": "iphone-landscape touchcancel releases all",
+  "ok": true,
+  "info": []
+ },
+ {
+  "name": "iphone-landscape no scroll/zoom",
+  "ok": true,
+  "info": {
+   "sx": 0,
+   "sy": 0,
+   "zoom": 1
+  }
+ },
+ {
+  "name": "iphone-landscape background pauses + clears input",
+  "ok": true,
+  "info": {
+   "state": "paused",
+   "held": false
+  }
+ },
+ {
+  "name": "iphone-landscape fps",
+  "ok": true,
+  "info": {
+   "fps": 59
+  }
+ },
+ {
+  "name": "android-portrait rotate overlay",
+  "ok": true
+ },
+ {
+  "name": "no JS errors",
+  "ok": true,
+  "info": []
+ }
+]

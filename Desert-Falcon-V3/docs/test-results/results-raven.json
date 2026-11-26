@@ -1,0 +1,70 @@
+{
+ "results": [
+  {
+   "hero": "raven",
+   "stage": 1,
+   "transitionsViaNextButton": 0,
+   "result": "CLEAR",
+   "seconds": 72,
+   "deaths": 2,
+   "hitsTaken": 6,
+   "continues": 0,
+   "checkpointsReached": 3,
+   "minFps": 46,
+   "avgFps": 58,
+   "score": 32620,
+   "kills": 21,
+   "lives": 1
+  },
+  {
+   "hero": "raven",
+   "stage": 2,
+   "transitionsViaNextButton": 1,
+   "result": "CLEAR",
+   "seconds": 69,
+   "deaths": 1,
+   "hitsTaken": 3,
+   "continues": 0,
+   "checkpointsReached": 4,
+   "minFps": 37,
+   "avgFps": 56,
+   "score": 60580,
+   "kills": 25,
+   "lives": 0
+  },
+  {
+   "hero": "raven",
+   "stage": 3,
+   "transitionsViaNextButton": 2,
+   "result": "CLEAR",
+   "seconds": 122,
+   "deaths": 2,
+   "hitsTaken": 15,
+   "continues": 1,
+   "checkpointsReached": 4,
+   "minFps": 44,
+   "avgFps": 58,
+   "score": 33480,
+   "kills": 28,
+   "lives": 1
+  },
+  {
+   "hero": "raven",
+   "stage": 4,
+   "transitionsViaNextButton": 3,
+   "result": "CLEAR",
+   "seconds": 120,
+   "deaths": 3,
+   "hitsTaken": 16,
+   "continues": 1,
+   "checkpointsReached": 4,
+   "minFps": 39,
+   "avgFps": 58,
+   "score": 53830,
+   "kills": 31,
+   "lives": 0,
+   "victoryScreen": true
+  }
+ ],
+ "errors": []
+}

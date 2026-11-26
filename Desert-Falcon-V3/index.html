@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#141b25">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/ui/face_raven.webp">
+<title>Desert Falcon V3</title>
+<style>
+:root{--gold:#ffcf6a;--ink:#141b25;--panel:rgba(16,22,32,.86);--edge:#ffcf6a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0d1117;color:#fff;overflow:hidden;font:16px "Trebuchet MS","Segoe UI",system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
+#c{position:fixed;inset:0;display:block}
+[hidden]{display:none!important}
+button{font:inherit;font-weight:800;letter-spacing:.04em;cursor:pointer;border:0;border-radius:10px;color:#24180c;background:linear-gradient(#ffd77d,#f0a636);padding:12px 22px;box-shadow:0 4px 0 #8a4f12,0 6px 14px rgba(0,0,0,.4)}
+button:hover{filter:brightness(1.08)}button:active{transform:translateY(2px);box-shadow:0 2px 0 #8a4f12}
+button.alt{background:linear-gradient(#3a4659,#273142);color:#fff;box-shadow:0 4px 0 #111823,0 6px 14px rgba(0,0,0,.4)}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow:auto;text-align:center}
+.bgart{background:linear-gradient(180deg,rgba(10,14,22,.15),rgba(10,14,22,.75) 70%),url(assets/ui/cover.webp) center/cover}
+h1{margin:0;font-size:clamp(38px,8vw,96px);font-weight:900;color:var(--gold);letter-spacing:.06em;line-height:.95;text-shadow:0 4px 0 #8a3a12,0 8px 0 #3a1608,0 12px 24px rgba(0,0,0,.6);font-style:italic}
+h1 em{display:block;font-size:.38em;color:#fff;font-style:normal;letter-spacing:.3em;text-shadow:0 3px 0 #000}
+h2{margin:.2em 0;font-size:clamp(26px,5vw,52px);color:var(--gold);text-shadow:0 3px 0 #6b2c0d,0 6px 14px #000}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+#loading .bar{width:min(420px,80vw);height:14px;border-radius:8px;background:#222b38;overflow:hidden;margin:18px auto 6px;border:1px solid #445}
+#load-bar{height:100%;width:0;background:linear-gradient(90deg,#ff9a2f,#ffd36b);transition:width .15s}
+#load-err{white-space:pre-wrap;color:#ff8a7a;max-width:560px;background:#2a1414;padding:10px;border-radius:8px;font-size:13px}
+#menu .menu-box{margin-top:auto;margin-bottom:4vh;display:flex;flex-direction:column;align-items:center}
+#menu .tag{margin:10px 0 0;color:#ffe9c0;text-shadow:0 2px 4px #000;font-weight:700;letter-spacing:.12em}
+#best{color:#ffd36b;font-weight:800;margin-top:10px;text-shadow:0 2px 3px #000}
+#how{max-width:620px;background:var(--panel);border:1px solid #556;border-radius:12px;padding:10px 16px;margin-top:12px;font-size:14px;text-align:left;line-height:1.5}
+#how kbd{background:#2b3442;border:1px solid #556;border-radius:4px;padding:0 5px;font-size:12px}
+#select{background:radial-gradient(ellipse at 50% 30%,rgba(60,40,20,.55),rgba(10,12,18,.96)),url(assets/ui/cover.webp) center/cover}
+#select h2{margin-top:4px}
+.sel-wrap{display:flex;gap:16px;align-items:center;width:min(1100px,100%)}
+#heroes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:1;align-items:start}
+.hero{padding:0 0 8px;background:#1b2330;color:#fff;border:2px solid #4a5568;border-radius:12px;overflow:hidden;box-shadow:none;display:flex;flex-direction:column;align-items:center;min-width:0}
+.hero img{width:100%;aspect-ratio:1;object-fit:cover;display:block;margin-bottom:6px}
+.hero b{color:var(--gold);font-size:18px}.hero small{display:block;opacity:.8;font-weight:600;font-size:12px}
+.hero .st{font-size:11px;line-height:1.35;margin-top:4px;font-weight:700;letter-spacing:.05em;text-align:left}
+.hero .st i{font-style:normal;color:#ffb347;letter-spacing:-1px}.hero .st s{text-decoration:none;color:#3a4252}
+.hero.active{border-color:var(--gold);box-shadow:0 0 0 2px #ffb347,0 0 24px rgba(255,170,60,.6);transform:translateY(-3px)}
+.side{width:230px;display:flex;flex-direction:column;align-items:center;gap:8px}
+#preview{width:220px;height:230px;background:radial-gradient(ellipse at 50% 85%,rgba(255,200,120,.25),transparent 70%)}
+#perk{font-size:13px;font-weight:700;color:#ffe2a8;min-height:34px}
+#missions{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.mission{display:flex;align-items:center;gap:6px;padding:7px 11px;font-size:13px}
+.mission b{background:#24180c;color:#ffd36b;border-radius:50%;width:22px;height:22px;display:inline-grid;place-content:center}
+.mission:disabled{filter:grayscale(1) brightness(.6);cursor:not-allowed}
+.mission.active{outline:3px solid #fff}
+.overlay{background:rgba(8,10,16,.72);backdrop-filter:blur(3px)}
+.card{background:var(--panel);border:2px solid var(--edge);border-radius:16px;padding:18px 26px;box-shadow:0 10px 40px rgba(0,0,0,.6);max-width:92vw}
+#clear .card{display:flex;gap:20px;align-items:center;text-align:left}
+#clear-img{width:min(260px,34vw);border-radius:12px;border:2px solid #ffcf6a}
+#clear-stats div{display:flex;justify-content:space-between;gap:30px;padding:3px 0;border-bottom:1px solid #334}
+#clear-stats .tot{font-size:20px;color:var(--gold);border:0}
+#victory{background:linear-gradient(rgba(10,10,16,.2),rgba(10,10,16,.8)),url(assets/ui/cover.webp) center/cover}
+#hud{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:5}
+#btn-pause{width:54px;height:46px;padding:0;font-size:20px}
+#rotate{position:fixed;inset:0;z-index:50;background:#0d1117;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px}
+#rotate .ph{width:70px;height:110px;border:5px solid var(--gold);border-radius:12px;animation:rot 1.8s infinite ease-in-out}
+@keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+/* touch controls */
+#touch{position:fixed;inset:0;z-index:4;pointer-events:none}
+#stickzone{position:absolute;left:0;top:18%;bottom:0;width:45%;pointer-events:auto;touch-action:none}
+#stick{position:fixed;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;border:3px solid rgba(255,255,255,.35);background:radial-gradient(rgba(20,28,40,.35),rgba(20,28,40,.55));opacity:0;transition:opacity .15s;left:120px;top:calc(100% - 130px)}
+#stick.on{opacity:1}
+#stickhint{position:absolute;left:calc(max(30px,env(safe-area-inset-left)) + 20px);bottom:calc(max(26px,env(safe-area-inset-bottom)) + 20px);width:120px;height:120px;border-radius:50%;border:3px dashed rgba(255,255,255,.25);display:grid;place-content:center;color:rgba(255,255,255,.45);font-weight:800;font-size:12px}
+#knob{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe3a0,#e89a2c);box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.tbtns{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:min(290px,46vh + 80px);height:min(250px,44vh + 40px);pointer-events:auto;touch-action:none}
+.tb{position:absolute;pointer-events:auto;touch-action:none;transition:transform .05s;border-radius:50%;display:grid;place-content:center;font-weight:900;color:#fff;font-size:15px;border:3px solid rgba(255,255,255,.5);background:rgba(20,28,40,.5);box-shadow:0 4px 10px rgba(0,0,0,.4);user-select:none;-webkit-user-select:none}
+.tb.on{background:rgba(255,190,80,.75);transform:scale(.94)}
+.tb[data-btn=fire]{width:min(104px,22vh);height:min(104px,22vh);right:0;bottom:min(22px,4vh);background:rgba(200,60,40,.55);font-size:17px}
+.tb[data-btn=jump]{width:min(92px,20vh);height:min(92px,20vh);right:min(118px,25vh);bottom:0;background:rgba(40,120,200,.55)}
+.tb[data-btn=bomb]{width:min(70px,15vh);height:min(70px,15vh);right:min(20px,4vh);bottom:min(138px,30vh)}
+.tb[data-btn=use]{width:min(66px,14vh);height:min(66px,14vh);right:min(128px,27vh);bottom:min(112px,25vh);font-size:22px;background:rgba(40,160,200,.55)}
+body:not(.touch) #touch{display:none}
+@media (max-height:560px){
+  h1{font-size:clamp(30px,7vw,60px)}
+  #menu .menu-box{margin-bottom:2vh}
+  .row{margin-top:8px}button{padding:9px 16px;font-size:14px}
+  .sel-wrap{gap:10px}.hero img{aspect-ratio:1.25}.hero .st{display:none}.hero b{font-size:15px}
+  #preview{width:150px;height:160px}.side{width:170px}#select h2{font-size:22px;margin:0}
+  #clear-img{width:150px}
+}
+@media (max-width:760px) and (orientation:portrait){#heroes{grid-template-columns:repeat(2,1fr)}.sel-wrap{flex-direction:column}.side{width:auto}}
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+
+<section id="loading" class="screen bgart">
+  <h1>DESERT FALCON<em>V3 · ARCADE</em></h1>
+  <div class="bar"><div id="load-bar"></div></div>
+  <div id="load-pct">0%</div>
+  <div id="load-err" hidden></div>
+</section>
+
+<section id="menu" class="screen bgart" hidden>
+  <div class="menu-box">
+    <h1>DESERT FALCON<em>OPERATION SANDSTORM</em></h1>
+    <p class="tag">RUN · GUN · RIDE · SURVIVE</p>
+    <div class="row">
+      <button id="btn-play">▶ PLAY</button>
+      <button id="btn-diff" class="alt">DIFFICULTY: SOLDIER</button>
+      <button class="alt btn-sound">🔊 SOUND ON</button>
+      <button id="btn-full" class="alt">⛶ FULLSCREEN</button>
+      <button id="btn-how" class="alt">? CONTROLS</button>
+    </div>
+    <div id="best"></div>
+    <div id="how" hidden>
+      <b>Keyboard:</b> <kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> move · <kbd>↑</kbd>/<kbd>W</kbd> aim up · <kbd>↓</kbd>/<kbd>S</kbd> crouch (+ jump to drop through bridges) · <kbd>Space</kbd>/<kbd>K</kbd> jump · <kbd>J</kbd>/<kbd>X</kbd> fire · <kbd>L</kbd>/<kbd>C</kbd> grenade · <kbd>E</kbd> ride / exit walker · <kbd>P</kbd> pause · <kbd>M</kbd> mute<br>
+      <b>Touch:</b> drag anywhere on the left half to move/aim/crouch; buttons on the right fire, jump, throw grenades and ride.<br>
+      <b>Gamepad:</b> stick/D-pad, A jump, X fire, B grenade, Y ride, Start pause.<br>
+      Break crates for weapons: <b style="color:#ff8a3d">H</b> heavy MG · <b style="color:#4fd1ff">S</b> spread · <b style="color:#ff4f6a">R</b> homing rockets · <b style="color:#9be15d">G</b> grenades · <b style="color:#ff5f7e">+</b> health. Shield troopers block frontal fire — use grenades or plasma!
+    </div>
+  </div>
+</section>
+
+<section id="select" class="screen" hidden>
+  <h2>CHOOSE YOUR FALCON</h2>
+  <div class="sel-wrap">
+    <div id="heroes"></div>
+    <div class="side">
+      <canvas id="preview" width="220" height="230"></canvas>
+      <div id="perk"></div>
+    </div>
+  </div>
+  <div id="missions"></div>
+  <div class="row"><button id="btn-back" class="alt">◀ BACK</button><button id="btn-start">START MISSION ▶</button></div>
+</section>
+
+<section id="over" class="screen overlay" hidden>
+  <div class="card"><h2>MISSION FAILED</h2><p>Score: <b id="over-score">0</b></p>
+  <div class="row"><button id="btn-continue">CONTINUE FROM CHECKPOINT</button><button id="btn-over-menu" class="alt">MAIN MENU</button></div></div>
+</section>
+
+<section id="clear" class="screen overlay" hidden>
+  <div class="card"><img id="clear-img" alt=""><div><h2 id="clear-title">MISSION COMPLETE</h2><div id="clear-stats"></div>
+  <div class="row"><button id="btn-next">NEXT MISSION ▶</button><button id="btn-clear-menu" class="alt">MENU</button></div></div></div>
+</section>
+
+<section id="victory" class="screen" hidden>
+  <h1>VICTORY!<em>THE DESERT IS FREE</em></h1>
+  <div class="card" style="margin-top:18px"><p>The Warlord General has fallen. The Falcon squad returns home as legends.</p>
+  <p>Final score: <b id="vic-score">0</b> · Best: <b id="vic-best">0</b></p>
+  <button id="btn-vic-menu">MAIN MENU</button></div>
+</section>
+
+<div id="pause-menu" class="screen overlay" hidden>
+  <div class="card"><h2>PAUSED</h2>
+  <div class="row"><button id="btn-resume">RESUME</button><button id="btn-restart" class="alt">RESTART CHECKPOINT</button><button class="alt btn-sound">🔊 SOUND ON</button><button id="btn-quit" class="alt">QUIT</button></div></div>
+</div>
+
+<div id="hud" hidden><button id="btn-pause" class="alt" aria-label="Pause">❚❚</button></div>
+
+<div id="touch" hidden>
+  <div id="stickzone"><div id="stickhint">MOVE</div></div>
+  <div id="stick"><div id="knob"></div></div>
+  <div class="tbtns" id="btnzone">
+    <div class="tb" data-btn="fire">FIRE</div>
+    <div class="tb" data-btn="jump">JUMP</div>
+    <div class="tb" data-btn="bomb">💣</div>
+    <div class="tb" data-btn="use" hidden>⚙</div>
+  </div>
+</div>
+
+<div id="rotate" hidden><div class="ph"></div><b>Rotate your device</b><span>Desert Falcon plays in landscape.</span></div>
+
+<script src="js/assets-meta.js"></script>
+<script src="js/rig-data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/core.js"></script>
+<script src="js/rig.js"></script>
+<script src="js/anim.js"></script>
+<script src="js/level.js"></script>
+<script src="js/game.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

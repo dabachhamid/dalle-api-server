@@ -1,4 +1,5 @@
 # Desert Falcon
 
-* **[Desert-Falcon-V2](Desert-Falcon-V2/)**: the current professional arcade version. Open `Desert-Falcon-V2/index.html` to play. See its `README.md` and `REPORT.md` (delivery and test report).
-* **[Desert-Falcon-V1](Desert-Falcon-V1/)**: the previous prototype, kept unchanged.
+* **[Desert-Falcon-V3](Desert-Falcon-V3/)**: current version with skeletal animation, designed missions and real play-tests. Open `Desert-Falcon-V3/index.html`. See its `REPORT.md`.
+* **[Desert-Falcon-V2](Desert-Falcon-V2/)**: previous arcade version, unchanged.
+* **[Desert-Falcon-V1](Desert-Falcon-V1/)**: original prototype, unchanged.

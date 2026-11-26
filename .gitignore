@@ -1,4 +1,6 @@
 Desert-Falcon-V2/tools/work/
+Desert-Falcon-V3/tools/work/
+*.zip
 node_modules/
 *.pyc
 Desert-Falcon-V2.zip

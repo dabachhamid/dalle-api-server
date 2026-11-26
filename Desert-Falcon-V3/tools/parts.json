@@ -1,0 +1,217 @@
+{
+ "heli": {
+  "src": "enemies.png",
+  "box": [
+   165,
+   0,
+   585,
+   240
+  ],
+  "model": "u2net"
+ },
+ "para": {
+  "src": "enemies.png",
+  "box": [
+   615,
+   25,
+   860,
+   275
+  ]
+ },
+ "jetpack": {
+  "src": "enemies.png",
+  "box": [
+   1060,
+   40,
+   1215,
+   210
+  ]
+ },
+ "jeep": {
+  "src": "enemies.png",
+  "box": [
+   405,
+   250,
+   822,
+   478
+  ],
+  "erase": [
+   [
+    405,
+    455,
+    438,
+    478
+   ]
+  ],
+  "darkonly": [
+   [
+    405,
+    445,
+    770,
+    480,
+    150
+   ]
+  ]
+ },
+ "general": {
+  "src": "enemies.png",
+  "box": [
+   900,
+   268,
+   1478,
+   600
+  ],
+  "erase": [
+   [
+    1395,
+    255,
+    1480,
+    425
+   ],
+   [
+    1000,
+    585,
+    1115,
+    640
+   ],
+   [
+    1380,
+    520,
+    1480,
+    600
+   ]
+  ],
+  "athr": 40,
+  "dust": 0.55,
+  "darkonly": [
+   [
+    1380,
+    420,
+    1480,
+    530,
+    95
+   ]
+  ]
+ },
+ "rtank": {
+  "src": "enemies.png",
+  "box": [
+   1398,
+   258,
+   1672,
+   482
+  ],
+  "round_front": true
+ },
+ "saber": {
+  "src": "enemies.png",
+  "box": [
+   0,
+   485,
+   322,
+   788
+  ],
+  "erase": [
+   [
+    0,
+    712,
+    72,
+    790
+   ]
+  ]
+ },
+ "bazooka": {
+  "src": "enemies.png",
+  "box": [
+   352,
+   560,
+   628,
+   798
+  ]
+ },
+ "shield": {
+  "src": "enemies.png",
+  "box": [
+   628,
+   525,
+   900,
+   805
+  ]
+ },
+ "grenadier": {
+  "src": "enemies.png",
+  "box": [
+   912,
+   600,
+   1112,
+   745
+  ],
+  "athr": 40
+ },
+ "dog": {
+  "src": "enemies.png",
+  "box": [
+   1092,
+   652,
+   1372,
+   820
+  ]
+ },
+ "gunner": {
+  "src": "enemies.png",
+  "box": [
+   1362,
+   560,
+   1672,
+   800
+  ],
+  "erase": [
+   [
+    1608,
+    690,
+    1672,
+    800
+   ]
+  ]
+ },
+ "mech": {
+  "src": "hero_nova.png",
+  "box": [
+   780,
+   330,
+   1254,
+   1030
+  ],
+  "model": "u2net"
+ },
+ "crate": {
+  "src": "enemies.png",
+  "box": [
+   0,
+   832,
+   216,
+   941
+  ],
+  "model": "u2net"
+ },
+ "palm": {
+  "src": "bg_ruins.png",
+  "box": [
+   415,
+   290,
+   590,
+   575
+  ],
+  "model": "u2net"
+ },
+ "tower": {
+  "src": "bg_ruins.png",
+  "box": [
+   1440,
+   140,
+   1575,
+   330
+  ],
+  "model": "u2net"
+ }
+}

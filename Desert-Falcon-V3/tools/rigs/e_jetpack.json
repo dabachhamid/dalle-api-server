@@ -1,0 +1,1 @@
+{"src": "p_jetpack.png", "j": {"hip": [95, 110], "top": [95, 0], "hipL": [90, 110], "ankleL": [70, 160], "hipR": [110, 110], "ankleR": [115, 160]}, "bones": [["torso", null, "hip", "top", 2.0], ["legs", null, "hipL", "ankleL", 1.0]], "override": [["legs", [[40, 105], [140, 105], [140, 164], [40, 164]]]]}
