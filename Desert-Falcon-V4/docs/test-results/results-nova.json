@@ -1,0 +1,70 @@
+{
+ "results": [
+  {
+   "hero": "nova",
+   "stage": 1,
+   "transitionsViaNextButton": 0,
+   "result": "CLEAR",
+   "seconds": 53,
+   "deaths": 1,
+   "hitsTaken": 2,
+   "continues": 0,
+   "checkpointsReached": 3,
+   "minFps": 46,
+   "avgFps": 59,
+   "score": 26250,
+   "kills": 21,
+   "lives": 2
+  },
+  {
+   "hero": "nova",
+   "stage": 2,
+   "transitionsViaNextButton": 1,
+   "result": "CLEAR",
+   "seconds": 62,
+   "deaths": 2,
+   "hitsTaken": 5,
+   "continues": 0,
+   "checkpointsReached": 4,
+   "minFps": 44,
+   "avgFps": 58,
+   "score": 57390,
+   "kills": 25,
+   "lives": 0
+  },
+  {
+   "hero": "nova",
+   "stage": 3,
+   "transitionsViaNextButton": 2,
+   "result": "CLEAR",
+   "seconds": 99,
+   "deaths": 3,
+   "hitsTaken": 13,
+   "continues": 1,
+   "checkpointsReached": 4,
+   "minFps": 45,
+   "avgFps": 58,
+   "score": 29760,
+   "kills": 24,
+   "lives": 0
+  },
+  {
+   "hero": "nova",
+   "stage": 4,
+   "transitionsViaNextButton": 3,
+   "result": "CLEAR",
+   "seconds": 76,
+   "deaths": 1,
+   "hitsTaken": 6,
+   "continues": 1,
+   "checkpointsReached": 4,
+   "minFps": 43,
+   "avgFps": 58,
+   "score": 53720,
+   "kills": 16,
+   "lives": 2,
+   "victoryScreen": true
+  }
+ ],
+ "errors": []
+}

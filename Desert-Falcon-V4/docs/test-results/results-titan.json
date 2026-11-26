@@ -1,0 +1,70 @@
+{
+ "results": [
+  {
+   "hero": "titan",
+   "stage": 1,
+   "transitionsViaNextButton": 0,
+   "result": "CLEAR",
+   "seconds": 59,
+   "deaths": 2,
+   "hitsTaken": 2,
+   "continues": 0,
+   "checkpointsReached": 3,
+   "minFps": 48,
+   "avgFps": 59,
+   "score": 23840,
+   "kills": 21,
+   "lives": 1
+  },
+  {
+   "hero": "titan",
+   "stage": 2,
+   "transitionsViaNextButton": 1,
+   "result": "CLEAR",
+   "seconds": 56,
+   "deaths": 1,
+   "hitsTaken": 0,
+   "continues": 0,
+   "checkpointsReached": 4,
+   "minFps": 41,
+   "avgFps": 57,
+   "score": 53790,
+   "kills": 25,
+   "lives": 0
+  },
+  {
+   "hero": "titan",
+   "stage": 3,
+   "transitionsViaNextButton": 2,
+   "result": "stuck",
+   "seconds": 105,
+   "deaths": 2,
+   "hitsTaken": 0,
+   "continues": 1,
+   "checkpointsReached": 1,
+   "minFps": 45,
+   "avgFps": 60,
+   "score": 1060,
+   "kills": 3,
+   "lives": 1
+  },
+  {
+   "hero": "titan",
+   "stage": 4,
+   "transitionsViaNextButton": 2,
+   "result": "CLEAR",
+   "seconds": 91,
+   "deaths": 2,
+   "hitsTaken": 15,
+   "continues": 0,
+   "checkpointsReached": 4,
+   "minFps": 40,
+   "avgFps": 58,
+   "score": 80520,
+   "kills": 29,
+   "lives": 1,
+   "victoryScreen": true
+  }
+ ],
+ "errors": []
+}

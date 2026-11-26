@@ -1,0 +1,70 @@
+{
+ "results": [
+  {
+   "hero": "luna",
+   "stage": 1,
+   "transitionsViaNextButton": 0,
+   "result": "CLEAR",
+   "seconds": 52,
+   "deaths": 1,
+   "hitsTaken": 2,
+   "continues": 0,
+   "checkpointsReached": 3,
+   "minFps": 49,
+   "avgFps": 59,
+   "score": 25980,
+   "kills": 21,
+   "lives": 2
+  },
+  {
+   "hero": "luna",
+   "stage": 2,
+   "transitionsViaNextButton": 1,
+   "result": "CLEAR",
+   "seconds": 55,
+   "deaths": 1,
+   "hitsTaken": 2,
+   "continues": 0,
+   "checkpointsReached": 4,
+   "minFps": 47,
+   "avgFps": 57,
+   "score": 56050,
+   "kills": 25,
+   "lives": 1
+  },
+  {
+   "hero": "luna",
+   "stage": 3,
+   "transitionsViaNextButton": 2,
+   "result": "CLEAR",
+   "seconds": 142,
+   "deaths": 3,
+   "hitsTaken": 17,
+   "continues": 1,
+   "checkpointsReached": 4,
+   "minFps": 48,
+   "avgFps": 59,
+   "score": 35770,
+   "kills": 28,
+   "lives": 0
+  },
+  {
+   "hero": "luna",
+   "stage": 4,
+   "transitionsViaNextButton": 3,
+   "result": "CLEAR",
+   "seconds": 148,
+   "deaths": 3,
+   "hitsTaken": 12,
+   "continues": 2,
+   "checkpointsReached": 4,
+   "minFps": 41,
+   "avgFps": 59,
+   "score": 38080,
+   "kills": 7,
+   "lives": 0,
+   "victoryScreen": true
+  }
+ ],
+ "errors": []
+}

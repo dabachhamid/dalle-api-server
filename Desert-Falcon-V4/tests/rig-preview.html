@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><title>Rig preview</title>
+<style>body{margin:0;background:#2a3140;color:#fff;font:12px sans-serif}canvas{display:block}</style>
+<canvas id="c" width="1600" height="900"></canvas>
+<script>const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;</script>
+<script src="../js/rig-data.js"></script><script src="../js/rig.js"></script>
+<script>
+const P = new URLSearchParams(location.search);
+const heroes = (P.get('heroes') || 'raven,luna,nova,titan').split(',');
+const states = (P.get('states') || 'idle,run,crawl,crouch,jump,fall,skid,hurt,dead,win,aimup,shoot').split(',');
+const c = document.getElementById('c'), g = c.getContext('2d');
+const colW = c.width / states.length, rowH = c.height / heroes.length, sc = +(P.get('zoom') || Math.min(1, rowH / 190));
+const atl = {}, rigs = {};
+let loaded = 0;
+for (const h of heroes) {
+  const im = new Image(); im.onload = () => {
+    const d = document.createElement('canvas'); d.width = im.width; d.height = im.height; const x = d.getContext('2d');
+    x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(20,20,40,.28)'; x.fillRect(0, 0, d.width, d.height);
+    atl[h] = [im, d]; if (++loaded === heroes.length) start();
+  }; im.src = '../assets/rig/' + h + '.webp';
+  rigs[h] = states.map(() => new HeroRig(h));
+}
+function start() {
+  let last = performance.now(), T = 0;
+  window.__ready = true;
+  (function f(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; T += dt;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#2a3140'; g.fillRect(0, 0, c.width, c.height);
+    heroes.forEach((h, r) => states.forEach((s, i) => {
+      const rig = rigs[h][i], gy = (r + 1) * rowH - 14, x = i * colW + colW / 2;
+      let st = s, ctrl = { vx: 0, aim: 0, onGround: true, runSpeed: 330, fire: false };
+      if (s === 'run') { ctrl.vx = 330; }
+      if (s === 'crawl') { ctrl.vx = 140; }
+      if (s === 'aimup') { st = 'idle'; ctrl.aim = -Math.PI / 2; ctrl.fire = (T * 8 | 0) % 2 === 0; }
+      if (s === 'shoot') { st = 'run'; ctrl.vx = 330; ctrl.fire = (T * 9 | 0) % 2 === 0; }
+      if (s === 'dead' || s === 'hurt' || s === 'skid' || s === 'land') { if ((T % 2.2) < dt) rig.st = 'x'; }
+      ctrl.state = st;
+      rig.update(dt, ctrl);
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.fillStyle = '#5a4630'; g.fillRect(i * colW + 4, gy, colW - 8, 3);
+      if (r === 0) { g.fillStyle = '#fff'; g.fillText(s, i * colW + 6, 12); }
+      rig.draw(g, [sc, 0, 0, sc, x * (1 - sc), gy * (1 - sc)], atl[h][0], atl[h][1], x, gy, 1);
+      if (ctrl.fire) { const m = rig.muzzle(x, gy, 1); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#ff0'; g.beginPath(); g.arc(x + (m[0] - x) * sc, gy + (m[1] - gy) * sc, 6, 0, 7); g.fill(); }
+    }));
+    requestAnimationFrame(f);
+  })(last);
+}
+</script>

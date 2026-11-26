@@ -1,0 +1,29 @@
+PASS raven crouch: rifle bullets pass over {"hp":99,"hits":0,"an":"crouch"}
+PASS raven standing: rifle bullets hit (control) {"hp":98,"hits":1,"an":"idle"}
+PASS raven standing shots hit a dog {"alive":0}
+PASS raven crouching shots hit a dog {"alive":0}
+PASS raven jump + down fires straight down and kills dog {"downShots":5,"alive":0}
+PASS raven jump + down + forward fires diagonally and kills dog {"diagShots":5,"alive":0}
+PASS raven up + forward fires diagonally up {"diagUp":4}
+PASS luna crouch: rifle bullets pass over {"hp":99,"hits":0,"an":"crouch"}
+PASS luna standing: rifle bullets hit (control) {"hp":98,"hits":1,"an":"idle"}
+PASS luna standing shots hit a dog {"alive":0}
+PASS luna crouching shots hit a dog {"alive":0}
+PASS luna jump + down fires straight down and kills dog {"downShots":7,"alive":0}
+PASS luna jump + down + forward fires diagonally and kills dog {"diagShots":8,"alive":0}
+PASS luna up + forward fires diagonally up {"diagUp":5}
+PASS nova crouch: rifle bullets pass over {"hp":99,"hits":0,"an":"crouch"}
+PASS nova standing: rifle bullets hit (control) {"hp":98,"hits":1,"an":"idle"}
+PASS nova standing shots hit a dog {"alive":0}
+PASS nova crouching shots hit a dog {"alive":0}
+PASS nova jump + down fires straight down and kills dog {"downShots":2,"alive":0}
+PASS nova jump + down + forward fires diagonally and kills dog {"diagShots":4,"alive":0}
+PASS nova up + forward fires diagonally up {"diagUp":3}
+PASS titan crouch: rifle bullets pass over {"hp":99,"hits":0,"an":"crouch"}
+PASS titan standing: rifle bullets hit (control) {"hp":98,"hits":1,"an":"idle"}
+PASS titan standing shots hit a dog {"alive":0}
+PASS titan crouching shots hit a dog {"alive":0}
+PASS titan jump + down fires straight down and kills dog {"downShots":1,"alive":0}
+PASS titan jump + down + forward fires diagonally and kills dog {"diagShots":2,"alive":0}
+PASS titan up + forward fires diagonally up {"diagUp":2}
+PASS no JS errors []

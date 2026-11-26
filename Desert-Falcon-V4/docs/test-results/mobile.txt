@@ -1,0 +1,20 @@
+PASS android-landscape multi-touch move+fire+jump {"right":true,"fire":true,"jump":true,"vy":-691.6666666666664,"shots":3}
+PASS android-landscape joystick moves hero {"x0":160,"x1":408}
+PASS android-landscape DUCK button crouches and can fire {"crouch":true,"h":58,"shots":3,"an":"crouch"}
+PASS android-landscape grenade button throws {"g0":15,"g1":14}
+PASS android-landscape slide FIRE->JUMP {"fire":false,"jump":true}
+PASS android-landscape touchcancel releases all []
+PASS android-landscape no scroll/zoom {"sx":0,"sy":0,"zoom":1}
+PASS android-landscape background pauses + clears input {"state":"paused","held":false}
+PASS android-landscape fps {"fps":56}
+PASS iphone-landscape multi-touch move+fire+jump {"right":true,"fire":true,"jump":true,"vy":-691.6666666666664,"shots":3}
+PASS iphone-landscape joystick moves hero {"x0":160,"x1":430}
+PASS iphone-landscape DUCK button crouches and can fire {"crouch":true,"h":58,"shots":3,"an":"crouch"}
+PASS iphone-landscape grenade button throws {"g0":15,"g1":14}
+PASS iphone-landscape slide FIRE->JUMP {"fire":false,"jump":true}
+PASS iphone-landscape touchcancel releases all []
+PASS iphone-landscape no scroll/zoom {"sx":0,"sy":0,"zoom":1}
+PASS iphone-landscape background pauses + clears input {"state":"paused","held":false}
+PASS iphone-landscape fps {"fps":59}
+PASS android-portrait rotate overlay
+PASS no JS errors []

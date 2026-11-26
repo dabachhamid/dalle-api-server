@@ -1,0 +1,8 @@
+stage 1: fps samples 49 60 60 60 60 60 60 60 60 60 60 60 | steady min 60 avg 60 | render scale 1
+stage 2: fps samples 57 60 60 60 60 60 60 60 60 60 60 60 | steady min 60 avg 60 | render scale 1
+stage 3: fps samples 57 60 60 60 60 60 60 60 60 60 60 60 | steady min 60 avg 60 | render scale 1
+stage 4: fps samples 56 60 60 60 60 60 60 60 59 60 60 60 | steady min 59 avg 60 | render scale 1
+stage 1: fps samples 36 41 49 60 60 53 59 59 54 53 59 52 | steady min 52 avg 57 | render scale 0.7
+stage 2: fps samples 53 57 57 60 44 54 56 53 55 56 60 59 | steady min 44 avg 55 | render scale 0.6
+stage 3: fps samples 44 60 55 49 48 56 49 58 57 58 58 60 | steady min 48 avg 55 | render scale 0.6
+stage 4: fps samples 42 50 52 43 44 60 55 51 53 55 49 58 | steady min 43 avg 52 | render scale 0.6
